@@ -1,25 +1,17 @@
-'use client'
-
-import { useSession } from 'next-auth/react'
+import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import { MovieList } from '@/components/MovieList'
 import { SearchBar } from '@/components/SearchBar'
-import { SignOutButton } from '@/components/SignOutButton'
+import { SignOutButton } from '@/components/auth/SignOutButton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
-export default function DashboardPage() {
-  const { data: session, status } = useSession()
+export default async function DashboardPage() {
+  const session = await auth.api.getSession({
+    headers: await import('next/headers').then(h => h.headers()),
+  })
 
-  if (status === 'loading') {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-      </div>
-    )
-  }
-
-  if (!session && process.env.NODE_ENV === 'production') {
-    redirect('/')
+  if (!session) {
+    redirect('/auth/signin')
   }
 
   return (

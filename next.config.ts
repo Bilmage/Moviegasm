@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   images: {
     domains: ['image.tmdb.org'],
     remotePatterns: [
@@ -11,6 +12,9 @@ const nextConfig: NextConfig = {
         pathname: '/t/p/**',
       },
     ],
+  },
+  experimental: {
+    serverComponentsExternalPackages: ['@prisma/client'],
   },
 };
 

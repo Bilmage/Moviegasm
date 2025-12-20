@@ -39,3 +39,23 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# cursor
+.cursor
+.cursorrules
+.cursorignore
+.cursorignorerules
+.cursorignorerules
+
+# vscode
+.vscode/
+
+# macos
+.DS_Store
+
+# linux
+.DS_Store
+
+# windows
+.DS_Store
+/src/generated/prisma

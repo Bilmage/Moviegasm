@@ -301,13 +301,13 @@ const yourFont = YourFont({ subsets: ['latin'] })
 - Test individual components
 - Test utility functions
 - Test Redux slices
-- Use Jest and React Testing Library
+- Use Vitest
 
 ### Integration Tests
 - Test component interactions
 - Test API integrations
 - Test authentication flows
-- Use React Testing Library
+- Use Vitest
 
 ### E2E Tests (Optional)
 - Test complete user flows

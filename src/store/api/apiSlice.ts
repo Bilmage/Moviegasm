@@ -46,19 +46,6 @@ const axiosBaseQuery: BaseQueryFn<CustomQueryArgs, unknown, unknown> = async ({
 export const apiSlice = createApi({
   reducerPath: "api",
   baseQuery: axiosBaseQuery,
-  tagTypes: [
-    'MovieList',
-    'TVList', 
-    'Details',
-    'Videos',
-    'Credits',
-    'Similar',
-    'Search',
-    'MultiSearch',
-    'Trending',
-    'DiscoverMovies',
-    'DiscoverTV',
-    'Genres',
-  ],
+  tagTypes: [],
   endpoints: (_builder: unknown) => ({}),
 });
