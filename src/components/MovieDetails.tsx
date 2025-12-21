@@ -1,13 +1,13 @@
 'use client'
 
 import React from 'react'
-import { useGetDetailsQuery, useGetCreditsQuery, useGetVideosQuery } from '@/store/api/tmdbApi'
-import { Movie } from '@/store/interfaces/types'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
-import { Badge } from './ui/badge'
-import { Button } from './ui/button'
-import { Skeleton } from './ui/skeleton'
-import { Star, Calendar, Clock, Users, Play } from 'lucide-react'
+import {useGetCreditsQuery, useGetDetailsQuery, useGetVideosQuery} from '@/store/api/tmdbApi'
+import {Movie} from '@/store/interfaces/types'
+import {Card, CardContent, CardHeader, CardTitle} from './ui/card'
+import {Badge} from './ui/badge'
+import {Button} from './ui/button'
+import {Skeleton} from './ui/skeleton'
+import {Calendar, Clock, Play, Star, Users} from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -15,7 +15,7 @@ interface MovieDetailsProps {
   movieId: number
 }
 
-export function MovieDetails({ movieId }: MovieDetailsProps) {
+export function MovieDetails({ movieId }: Readonly<MovieDetailsProps>) {
   const { data: movieData, isLoading: movieLoading } = useGetDetailsQuery({
     category: 'movie',
     id: movieId

@@ -1,13 +1,9 @@
 'use client'
 
-import { cn } from "@/lib/utils"
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "./ui/card"
-import { GoogleButton } from "./GoogleButton"
+import {cn} from "@/lib/utils"
+import {Card, CardContent, CardHeader, CardTitle,} from "./ui/card"
+import {GoogleButton} from "./GoogleButton"
+import React from "react";
 
 export function LoginForm({
   className,

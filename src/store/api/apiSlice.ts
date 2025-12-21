@@ -1,5 +1,5 @@
-import { createApi, BaseQueryFn } from "@reduxjs/toolkit/query/react";
-import { AxiosRequestConfig } from "axios";
+import {BaseQueryFn, createApi} from "@reduxjs/toolkit/query/react";
+import {AxiosRequestConfig} from "axios";
 import axiosClient from "./axiosClient";
 
 export interface CustomQueryArgs {

@@ -1,10 +1,9 @@
 'use client'
 
-import { useSession } from 'next-auth/react'
-import { redirect } from 'next/navigation'
-import { User, Mail, Calendar, LogOut } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { signOut } from 'next-auth/react'
+import {signOut, useSession} from 'next-auth/react'
+import {redirect} from 'next/navigation'
+import {Calendar, LogOut, Mail, User} from 'lucide-react'
+import {Button} from '@/components/ui/button'
 
 export default function ProfilePage() {
     const { data: session, status } = useSession()

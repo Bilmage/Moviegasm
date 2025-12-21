@@ -1,9 +1,4 @@
-import axios, {
-  AxiosInstance,
-  InternalAxiosRequestConfig,
-  AxiosResponse,
-  AxiosError,
-} from "axios";
+import axios, {AxiosError, AxiosInstance, AxiosResponse, InternalAxiosRequestConfig,} from "axios";
 import queryString from "query-string";
 import apiConfig from "./apiConfig";
 
@@ -24,7 +19,7 @@ axiosClient.interceptors.request.use(
 
 axiosClient.interceptors.response.use(
   (response: AxiosResponse): AxiosResponse => {
-    if (response && response.data) {
+    if (response?.data) {
       return response.data;
     }
 

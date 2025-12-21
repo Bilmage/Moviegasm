@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { SessionProvider } from "@/components/providers/SessionProvider";
-import { ReduxProvider } from "@/components/providers/ReduxProvider";
+import type {Metadata} from "next";
+import {Geist, Geist_Mono} from "next/font/google";
+import {SessionProvider} from "@/components/providers/SessionProvider";
+import {ReduxProvider} from "@/components/providers/ReduxProvider";
 import "./globals.css";
 
 const geistSans = Geist({

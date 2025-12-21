@@ -2,11 +2,11 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { Home, Compass, Film, Tv, User, Search, LogOut, Settings } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { motion } from 'framer-motion'
-import { signOut } from 'next-auth/react'
+import {usePathname} from 'next/navigation'
+import {Compass, Film, Home, LogOut, Search, Settings, Tv, User} from 'lucide-react'
+import {cn} from '@/lib/utils'
+import {motion} from 'framer-motion'
+import {signOut} from 'next-auth/react'
 
 const navItems = [
     { icon: Search, label: 'Search', href: '/dashboard/search' },

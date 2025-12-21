@@ -1,5 +1,5 @@
-import { combineReducers } from 'redux'
-import { apiSlice } from './api/apiSlice'
+import {combineReducers} from 'redux'
+import {apiSlice} from './api/apiSlice'
 
 
 const rootReducer = combineReducers({

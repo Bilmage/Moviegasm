@@ -1,8 +1,14 @@
-import { apiSlice } from "./apiSlice";
-import { MovieListResponse, TVListResponse } from "../interfaces/types";
-import { category, movieType, tvType } from "../interfaces/constants";
-import { Movie, TVShow } from "../interfaces/types";
-import { VideosResponse, CreditsResponse, SearchResponse } from "../interfaces/types";
+import {apiSlice} from "./apiSlice";
+import {
+    CreditsResponse,
+    Movie,
+    MovieListResponse,
+    SearchResponse,
+    TVListResponse,
+    TVShow,
+    VideosResponse
+} from "../interfaces/types";
+import {category, movieType, tvType} from "../interfaces/constants";
 
 // RTK Query Endpoints
 export const tmdbApi = apiSlice.injectEndpoints({

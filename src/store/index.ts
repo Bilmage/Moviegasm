@@ -1,10 +1,10 @@
 'use client'
-import { configureStore } from '@reduxjs/toolkit'
-import { persistReducer } from 'redux-persist'
-import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux'
-import rootReducer, { RootReducer } from './store'  
-import { PersistPartial } from 'redux-persist/es/persistReducer'
-import { apiSlice } from './api/apiSlice'
+import {configureStore} from '@reduxjs/toolkit'
+import {persistReducer} from 'redux-persist'
+import {TypedUseSelectorHook, useDispatch, useSelector} from 'react-redux'
+import rootReducer, {RootReducer} from './store'
+import {PersistPartial} from 'redux-persist/es/persistReducer'
+import {apiSlice} from './api/apiSlice'
 import storage from 'redux-persist/lib/storage'
 
 export const persistedReducer = persistReducer<RootReducer>(

@@ -1,21 +1,21 @@
 'use client'
 
 import React from 'react'
-import { Movie, TVShow } from '@/store/interfaces/types'
-import { Card, CardContent } from './ui/card'
-import { Badge } from './ui/badge'
-import { Star, Calendar } from 'lucide-react'
+import {Movie, TVShow} from '@/store/interfaces/types'
+import {Card, CardContent} from './ui/card'
+import {Badge} from './ui/badge'
+import {Calendar, Star} from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { formatDate } from '@/app/utils/objectUtils'
-import { motion } from 'framer-motion'
-import { Skeleton } from './ui/skeleton'
+import {formatDate} from '@/app/utils/objectUtils'
+import {motion} from 'framer-motion'
+import {Skeleton} from './ui/skeleton'
 
 interface MovieCardProps {
   movie: Movie | TVShow
 }
 
-export function MovieCard({ movie }: MovieCardProps) {
+export function MovieCard({ movie }: Readonly<MovieCardProps>) {
   const getImageUrl = (path: string | null) => {
     if (!path) return '/placeholder-movie.jpg'
     return `https://image.tmdb.org/t/p/w500${path}`
@@ -68,7 +68,7 @@ export function MovieCard({ movie }: MovieCardProps) {
 
             <div className="flex items-center gap-2 text-[10px] text-muted-foreground mt-1">
               <Calendar className="h-3 w-3" />
-              <span>{formatDate(getReleaseDate(movie) as string)}</span>
+              <span>{formatDate(getReleaseDate(movie))}</span>
             </div>
           </CardContent>
         </Card>

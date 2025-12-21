@@ -1,7 +1,7 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { Rocket, Sword, Skull, Zap, Heart, Search } from 'lucide-react'
+import {motion} from 'framer-motion'
+import {Heart, Rocket, Skull, Sword, Zap} from 'lucide-react'
 
 const hubs = [
     { id: 'action', label: 'Action', icon: Sword, color: 'from-blue-600 to-blue-900', shadow: 'shadow-blue-500/20' },

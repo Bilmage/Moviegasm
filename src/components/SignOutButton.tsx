@@ -1,7 +1,7 @@
 'use client'
 
-import { useSession, signOut } from 'next-auth/react'
-import { Button } from '@/components/ui/button'
+import {signOut, useSession} from 'next-auth/react'
+import {Button} from '@/components/ui/button'
 
 interface SignOutButtonProps {
   variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
@@ -15,7 +15,7 @@ export function SignOutButton({
   size = 'sm', 
   className = '',
   showUserInfo = true 
-}: SignOutButtonProps) {
+}: Readonly<SignOutButtonProps>) {
   const { data: session, status } = useSession()
 
   if (status === 'loading') {
@@ -34,7 +34,7 @@ export function SignOutButton({
   if (!session) {
     return (
       <Button
-        onClick={() => window.location.href = '/'}
+        onClick={() => globalThis.location.href = '/'}
         variant={variant}
         size={size}
         className={className}

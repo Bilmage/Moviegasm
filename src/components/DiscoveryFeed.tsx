@@ -1,11 +1,11 @@
 'use client'
 
-import React, { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Play, Plus, Share2, Heart, MessageCircle } from 'lucide-react'
-import { Button } from './ui/button'
-import { useGetTrendingQuery } from '@/store/api/tmdbApi'
-import { Skeleton } from './ui/skeleton'
+import React, {useState} from 'react'
+import {motion} from 'framer-motion'
+import {Heart, MessageCircle, Play, Plus, Share2} from 'lucide-react'
+import {Button} from './ui/button'
+import {useGetTrendingQuery} from '@/store/api/tmdbApi'
+import {Skeleton} from './ui/skeleton'
 
 export function DiscoveryFeed() {
     const [page, setPage] = useState(1)
@@ -96,7 +96,7 @@ export function DiscoveryFeed() {
     )
 }
 
-function ActionIcon({ icon: Icon, label }: { icon: any, label: string }) {
+function ActionIcon({ icon: Icon, label }: Readonly<{ icon: any, label: string }>) {
     return (
         <div className="flex flex-col items-center gap-1">
             <Button size="icon" variant="ghost" className="h-12 w-12 rounded-full glass hover:bg-white/20 text-white">

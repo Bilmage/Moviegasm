@@ -1,4 +1,4 @@
-import { signOut } from "next-auth/react";
+import {signOut} from "next-auth/react";
 
 /**
  * NextAuth compatible authentication helpers
@@ -8,9 +8,9 @@ import { signOut } from "next-auth/react";
  * Clear all application data and sign out user
  */
 export const clearStoreAndSignOut = async () => {
-  if (typeof window !== "undefined") {
-    window.localStorage.clear();
-    window.sessionStorage.clear();
+  if (typeof globalThis.window !== "undefined") {
+      globalThis.localStorage.clear();
+      globalThis.sessionStorage.clear();
     
     await signOut({ 
       redirect: true,
@@ -23,7 +23,7 @@ export const clearStoreAndSignOut = async () => {
  * Clear only application data (keep NextAuth session)
  */
 export const clearAppData = () => {
-  if (typeof window !== "undefined") {
+  if (typeof globalThis.window !== "undefined") {
     const keysToKeep = ['next-auth.session-token', 'next-auth.csrf-token'];
     
     Object.keys(localStorage).forEach(key => {
@@ -31,8 +31,8 @@ export const clearAppData = () => {
         localStorage.removeItem(key);
       }
     });
-    
-    window.sessionStorage.clear();
+
+      globalThis.sessionStorage.clear();
   }
 };
 
@@ -40,7 +40,7 @@ export const clearAppData = () => {
  * Initialize app on first visit
  */
 export const initializeApp = () => {
-  if (typeof window !== "undefined") {
+  if (typeof globalThis.window !== "undefined") {
     const isFirstVisit = !localStorage.getItem("appInitialized");
 
     if (isFirstVisit) {

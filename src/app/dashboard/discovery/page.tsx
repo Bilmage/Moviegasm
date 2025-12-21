@@ -1,6 +1,6 @@
 'use client'
 
-import { DiscoveryFeed } from '@/components/DiscoveryFeed'
+import {DiscoveryFeed} from '@/components/DiscoveryFeed'
 
 export default function DiscoveryPage() {
     return (

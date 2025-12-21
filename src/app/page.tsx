@@ -2,9 +2,9 @@
 
 "use client";
 
-import { useSession } from 'next-auth/react'
-import { redirect } from 'next/navigation'
-import { LoginForm } from "@/components/Login-form";
+import {useSession} from 'next-auth/react'
+import {redirect} from 'next/navigation'
+// import {LoginForm} from "@/components/Login-form";
 
 export default function Home() {
   const { data: session, status } = useSession()

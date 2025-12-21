@@ -1,7 +1,7 @@
 'use client'
 
-import { Settings as SettingsIcon, Bell, Lock, Palette, Globe, HelpCircle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import {Bell, Globe, HelpCircle, Lock, Palette} from 'lucide-react'
+import {Button} from '@/components/ui/button'
 
 export default function SettingsPage() {
     return (

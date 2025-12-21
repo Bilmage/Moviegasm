@@ -1,11 +1,11 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Button } from '../ui/button'
-import { Play, Plus, Info, Volume2, VolumeX } from 'lucide-react'
-import { useGetTrendingQuery, useGetVideosQuery } from '@/store/api/tmdbApi'
-import { Movie, TVShow } from '@/store/interfaces/types'
+import React, {useState} from 'react'
+import {motion} from 'framer-motion'
+import {Button} from '../ui/button'
+import {Play, Plus, Volume2, VolumeX} from 'lucide-react'
+import {useGetTrendingQuery, useGetVideosQuery} from '@/store/api/tmdbApi'
+import {Movie, TVShow} from '@/store/interfaces/types'
 
 export function HeroSection() {
     const [isMuted, setIsMuted] = useState(true)

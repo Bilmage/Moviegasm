@@ -1,11 +1,10 @@
 'use client'
 
-import { useSession } from 'next-auth/react'
-import { redirect } from 'next/navigation'
-import { MovieList } from '@/components/MovieList'
-import { SignOutButton } from '@/components/SignOutButton'
-import { HeroSection } from '@/components/dashboard/HeroSection'
-import { BrandHubs } from '@/components/dashboard/BrandHubs'
+import {useSession} from 'next-auth/react'
+import {redirect} from 'next/navigation'
+import {MovieList} from '@/components/MovieList'
+import {HeroSection} from '@/components/dashboard/HeroSection'
+import {BrandHubs} from '@/components/dashboard/BrandHubs'
 
 export default function DashboardPage() {
   const { data: session, status } = useSession()

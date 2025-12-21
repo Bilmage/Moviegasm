@@ -1,13 +1,13 @@
 'use client'
 
-import React, { useState, useCallback, useEffect } from 'react'
-import { useMultiSearchQuery } from '@/store/api/tmdbApi'
-import { Movie } from '@/store/interfaces/types'
-import { Input } from './ui/input'
-import { Button } from './ui/button'
-import { Search, X, Mic, MicOff } from 'lucide-react'
-import { MovieCard, MovieCardSkeleton } from './MovieCard'
-import { Badge } from './ui/badge'
+import React, {useCallback, useEffect, useState} from 'react'
+import {useMultiSearchQuery} from '@/store/api/tmdbApi'
+import {Movie} from '@/store/interfaces/types'
+import {Input} from './ui/input'
+import {Button} from './ui/button'
+import {Mic, MicOff, Search, X} from 'lucide-react'
+import {MovieCard, MovieCardSkeleton} from './MovieCard'
+import {Badge} from './ui/badge'
 
 export function SearchBar() {
   const [query, setQuery] = useState('')
@@ -55,12 +55,12 @@ export function SearchBar() {
 
   // Voice Search Implementation
   const toggleVoiceSearch = () => {
-    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    if (!('webkitSpeechRecognition' in globalThis) && !('SpeechRecognition' in globalThis)) {
       alert('Voice search is not supported in this browser.')
       return
     }
 
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+    const SpeechRecognition = (globalThis as any).SpeechRecognition || (globalThis as any).webkitSpeechRecognition
     const recognition = new SpeechRecognition()
 
     recognition.lang = 'en-US'

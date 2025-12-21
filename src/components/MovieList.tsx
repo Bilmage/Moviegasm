@@ -1,10 +1,9 @@
 'use client'
 
-import React, { useState } from 'react'
-import { useGetMoviesListQuery, useGetTvListQuery } from '@/store/api/tmdbApi'
-import { MovieCard, MovieCardSkeleton } from './MovieCard'
-import { Button } from './ui/button'
-import { Skeleton } from './ui/skeleton'
+import React, {useState} from 'react'
+import {useGetMoviesListQuery, useGetTvListQuery} from '@/store/api/tmdbApi'
+import {MovieCard, MovieCardSkeleton} from './MovieCard'
+import {Button} from './ui/button'
 
 interface MovieListProps {
   type?: any
@@ -16,7 +15,7 @@ export function MovieList({
   type = 'popular',
   category = 'movie',
   title = 'Popular Movies'
-}: MovieListProps) {
+}: Readonly<MovieListProps>) {
   const [page, setPage] = useState(1)
 
   // Use the appropriate query hook based on category
@@ -28,7 +27,7 @@ export function MovieList({
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
     // Smooth scroll back to the start of the list
-    const container = document.getElementById(`list-${title.replace(/\s+/g, '-').toLowerCase()}`);
+    const container = document.getElementById(`list-${title.replaceAll(/\s+/g, '-').toLowerCase()}`);
     if (container) {
       container.scrollTo({ left: 0, behavior: 'smooth' });
     }
@@ -39,7 +38,7 @@ export function MovieList({
       <div className="text-center py-8">
         <p className="text-red-500">Failed to load movies. Please try again.</p>
         <Button
-          onClick={() => window.location.reload()}
+          onClick={() => globalThis.location.reload()}
           className="mt-4"
         >
           Retry
@@ -96,7 +95,7 @@ export function MovieList({
         <div className="relative group">
           {/* Horizontal Scroll Container */}
           <div
-            id={`list-${title.replace(/\s+/g, '-').toLowerCase()}`}
+            id={`list-${title.replaceAll(/\s+/g, '-').toLowerCase()}`}
             className="flex gap-4 overflow-x-auto pb-8 pt-4 px-2 scrollbar-none snap-x snap-mandatory mask-fade-right"
           >
             {data?.results.map((movie) => (

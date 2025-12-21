@@ -1,12 +1,12 @@
 'use client'
 
-import { Sidebar } from '@/components/Sidebar'
+import {Sidebar} from '@/components/Sidebar'
 
 export default function DashboardLayout({
     children,
-}: {
+}: Readonly<{
     children: React.ReactNode
-}) {
+}>) {
     return (
         <div className="flex min-h-screen bg-background text-foreground">
             <Sidebar />

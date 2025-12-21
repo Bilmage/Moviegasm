@@ -1,11 +1,11 @@
 'use client'
 
-import { useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import {useState} from 'react'
+import {useRouter} from 'next/navigation'
+import {Button} from '@/components/ui/button'
+import {Input} from '@/components/ui/input'
+import {Label} from '@/components/ui/label'
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card'
 
 export function SignInForm() {
   const [email, setEmail] = useState('')
@@ -42,16 +42,18 @@ export function SignInForm() {
 
   const handleGoogleSignIn = async () => {
     try {
-      window.location.href = '/api/auth/sign-in/social/google'
+        globalThis.location.href = '/api/auth/sign-in/social/google'
     } catch (err) {
+        console.error('Google sign in failed', err)
       setError('Google sign in failed')
     }
   }
 
   const handleGithubSignIn = async () => {
     try {
-      window.location.href = '/api/auth/sign-in/social/github'
+        globalThis.location.href = '/api/auth/sign-in/social/github'
     } catch (err) {
+        console.error('GitHub sign in failed', err)
       setError('GitHub sign in failed')
     }
   }
