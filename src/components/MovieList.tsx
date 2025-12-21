@@ -1,32 +1,45 @@
 'use client'
 
 import React, { useState } from 'react'
-import { useGetMoviesListQuery } from '@/store/api/tmdbApi'
-import { MovieCard } from './MovieCard'
+import { useGetMoviesListQuery, useGetTvListQuery } from '@/store/api/tmdbApi'
+import { MovieCard, MovieCardSkeleton } from './MovieCard'
 import { Button } from './ui/button'
 import { Skeleton } from './ui/skeleton'
 
 interface MovieListProps {
-  type?: 'popular' | 'top_rated' | 'upcoming' | 'now_playing'
+  type?: any
+  category?: 'movie' | 'tv'
   title?: string
 }
 
-export function MovieList({ 
-  type = 'popular', 
-  title = 'Popular Movies' 
+export function MovieList({
+  type = 'popular',
+  category = 'movie',
+  title = 'Popular Movies'
 }: MovieListProps) {
   const [page, setPage] = useState(1)
-  const { data, error, isLoading, isFetching } = useGetMoviesListQuery({ 
-    type, 
-    page 
-  })
+
+  // Use the appropriate query hook based on category
+  const movieQuery = useGetMoviesListQuery({ type, page }, { skip: category !== 'movie' })
+  const tvQuery = useGetTvListQuery({ type, page }, { skip: category !== 'tv' })
+
+  const { data, error, isLoading, isFetching } = category === 'movie' ? movieQuery : tvQuery;
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+    // Smooth scroll back to the start of the list
+    const container = document.getElementById(`list-${title.replace(/\s+/g, '-').toLowerCase()}`);
+    if (container) {
+      container.scrollTo({ left: 0, behavior: 'smooth' });
+    }
+  };
 
   if (error) {
     return (
       <div className="text-center py-8">
         <p className="text-red-500">Failed to load movies. Please try again.</p>
-        <Button 
-          onClick={() => window.location.reload()} 
+        <Button
+          onClick={() => window.location.reload()}
           className="mt-4"
         >
           Retry
@@ -37,55 +50,65 @@ export function MovieList({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold">{title}</h2>
-        {isFetching && (
-          <div className="flex items-center space-x-2">
+      <div className="flex items-center justify-between px-2">
+        <h2 className="text-xl md:text-2xl font-semibold text-white/90 border-l-4 border-primary pl-3">
+          {title}
+        </h2>
+        <div className="flex items-center gap-4">
+          {isFetching && (
             <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary"></div>
-            <span className="text-sm text-muted-foreground">Loading...</span>
+          )}
+          <div className="flex items-center bg-white/5 rounded-xl p-1 border border-white/10">
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={page === 1 || isFetching}
+              onClick={() => handlePageChange(page - 1)}
+              className="h-8 px-2 hover:bg-white/10 text-white/70 hover:text-white disabled:opacity-30"
+            >
+              Prev
+            </Button>
+            <div className="px-3 text-xs font-medium text-white/50 border-x border-white/10">
+              Page {page}
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={!data?.total_pages || page >= data.total_pages || isFetching}
+              onClick={() => handlePageChange(page + 1)}
+              className="h-8 px-2 hover:bg-white/10 text-white/70 hover:text-white disabled:opacity-30"
+            >
+              Next
+            </Button>
           </div>
-        )}
+        </div>
       </div>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-          {Array.from({ length: 10 }).map((_, index) => (
-            <Skeleton key={index} className="aspect-[2/3] rounded-lg" />
+        <div className="flex gap-4 overflow-x-auto pb-8 pt-4 px-2 scrollbar-none mask-fade-right">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <div key={index} className="min-w-[160px] md:min-w-[200px]">
+              <MovieCardSkeleton />
+            </div>
           ))}
         </div>
       ) : (
-        <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        <div className="relative group">
+          {/* Horizontal Scroll Container */}
+          <div
+            id={`list-${title.replace(/\s+/g, '-').toLowerCase()}`}
+            className="flex gap-4 overflow-x-auto pb-8 pt-4 px-2 scrollbar-none snap-x snap-mandatory mask-fade-right"
+          >
             {data?.results.map((movie) => (
-              <MovieCard key={movie.id} movie={movie} />
+              <div key={movie.id} className="min-w-[160px] md:min-w-[200px] snap-start">
+                <MovieCard movie={movie} />
+              </div>
             ))}
           </div>
 
-          {/* Pagination */}
-          {data && data.total_pages > 1 && (
-            <div className="flex items-center justify-center space-x-4">
-              <Button
-                variant="outline"
-                onClick={() => setPage(prev => Math.max(1, prev - 1))}
-                disabled={page === 1 || isFetching}
-              >
-                Previous
-              </Button>
-              
-              <span className="text-sm text-muted-foreground">
-                Page {page} of {data.total_pages}
-              </span>
-              
-              <Button
-                variant="outline"
-                onClick={() => setPage(prev => Math.min(data.total_pages, prev + 1))}
-                disabled={page === data.total_pages || isFetching}
-              >
-                Next
-              </Button>
-            </div>
-          )}
-        </>
+          {/* Fade Gradients for Scroll Indication */}
+          <div className="absolute right-0 top-0 bottom-8 w-24 bg-gradient-to-l from-background to-transparent pointer-events-none" />
+        </div>
       )}
     </div>
   )

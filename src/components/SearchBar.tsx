@@ -1,19 +1,33 @@
 'use client'
 
-import React, { useState, useCallback } from 'react'
+import React, { useState, useCallback, useEffect } from 'react'
 import { useMultiSearchQuery } from '@/store/api/tmdbApi'
 import { Movie } from '@/store/interfaces/types'
 import { Input } from './ui/input'
 import { Button } from './ui/button'
-import { Search, X } from 'lucide-react'
-import { MovieCard } from './MovieCard'
-import { Skeleton } from './ui/skeleton'
+import { Search, X, Mic, MicOff } from 'lucide-react'
+import { MovieCard, MovieCardSkeleton } from './MovieCard'
 import { Badge } from './ui/badge'
 
 export function SearchBar() {
   const [query, setQuery] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
   const [page, setPage] = useState(1)
+  const [isListening, setIsListening] = useState(false)
+
+  // Predictive Search: Debounce the search query
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (query.trim()) {
+        setSearchQuery(query.trim())
+        setPage(1)
+      } else {
+        setSearchQuery('')
+      }
+    }, 500)
+
+    return () => clearTimeout(timer)
+  }, [query])
 
   const { data, error, isLoading, isFetching } = useMultiSearchQuery(
     { query: searchQuery, page },
@@ -39,6 +53,47 @@ export function SearchBar() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   };
 
+  // Voice Search Implementation
+  const toggleVoiceSearch = () => {
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+      alert('Voice search is not supported in this browser.')
+      return
+    }
+
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+    const recognition = new SpeechRecognition()
+
+    recognition.lang = 'en-US'
+    recognition.interimResults = false
+    recognition.maxAlternatives = 1
+
+    if (isListening) {
+      setIsListening(false)
+      return
+    }
+
+    recognition.onstart = () => {
+      setIsListening(true)
+    }
+
+    recognition.onresult = (event: any) => {
+      const transcript = event.results[0][0].transcript
+      setQuery(transcript)
+      setIsListening(false)
+    }
+
+    recognition.onerror = (event: any) => {
+      console.error('Speech recognition error:', event.error)
+      setIsListening(false)
+    }
+
+    recognition.onend = () => {
+      setIsListening(false)
+    }
+
+    recognition.start()
+  }
+
   return (
     <div className="space-y-6">
       {/* Search Input */}
@@ -50,19 +105,30 @@ export function SearchBar() {
             placeholder="Search for movies, TV shows..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="pl-10 pr-10"
+            className="pl-10 pr-20"
           />
-          {query && (
+          <div className="absolute right-1 top-1/2 transform -translate-y-1/2 flex items-center gap-1">
+            {query && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={clearSearch}
+                className="h-8 w-8 p-0"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            )}
             <Button
               type="button"
               variant="ghost"
               size="sm"
-              onClick={clearSearch}
-              className="absolute right-1 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0"
+              onClick={toggleVoiceSearch}
+              className={`h-8 w-8 p-0 ${isListening ? 'text-primary animate-pulse' : 'text-muted-foreground'}`}
             >
-              <X className="h-4 w-4" />
+              {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
             </Button>
-          )}
+          </div>
         </div>
         <Button type="submit" disabled={!query.trim()}>
           Search
@@ -73,11 +139,11 @@ export function SearchBar() {
       {searchQuery && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">
+            <h2 className="text-xl font-semibold text-white/90">
               Search Results for &ldquo;{searchQuery}&rdquo;
             </h2>
             {data && (
-              <Badge variant="outline">
+              <Badge variant="outline" className="border-white/20 text-white/60">
                 {data.total_results} results
               </Badge>
             )}
@@ -90,16 +156,16 @@ export function SearchBar() {
           )}
 
           {isLoading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
               {Array.from({ length: 10 }).map((_, index) => (
-                <Skeleton key={index} className="aspect-[2/3] rounded-lg" />
+                <MovieCardSkeleton key={index} />
               ))}
             </div>
           ) : data && data.results.length > 0 ? (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
                 {data.results
-                  .filter((item) => item.poster_path) // Only show items with posters
+                  .filter((item) => item.poster_path)
                   .map((item) => (
                     <MovieCard key={item.id} movie={item as Movie} />
                   ))}
@@ -107,23 +173,25 @@ export function SearchBar() {
 
               {/* Pagination */}
               {data.total_pages > 1 && (
-                <div className="flex items-center justify-center space-x-4">
+                <div className="flex items-center justify-center space-x-4 pt-8">
                   <Button
                     variant="outline"
-                    onClick={() => handlePageChange(page - 1,)}
+                    onClick={() => handlePageChange(page - 1)}
                     disabled={page === 1 || isFetching}
+                    className="border-white/10 hover:bg-white/5"
                   >
                     Previous
                   </Button>
-                  
+
                   <span className="text-sm text-muted-foreground">
                     Page {page} of {data.total_pages}
                   </span>
-                  
+
                   <Button
                     variant="outline"
                     onClick={() => handlePageChange(page + 1)}
                     disabled={page === data.total_pages || isFetching}
+                    className="border-white/10 hover:bg-white/5"
                   >
                     Next
                   </Button>
