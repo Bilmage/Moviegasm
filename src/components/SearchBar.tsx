@@ -1,13 +1,13 @@
 'use client'
 
-import React, {useCallback, useEffect, useState} from 'react'
-import {useMultiSearchQuery} from '@/store/api/tmdbApi'
-import {Movie} from '@/store/interfaces/types'
-import {Input} from './ui/input'
-import {Button} from './ui/button'
-import {Mic, MicOff, Search, X} from 'lucide-react'
-import {MovieCard, MovieCardSkeleton} from './MovieCard'
-import {Badge} from './ui/badge'
+import React, { useCallback, useEffect, useState } from 'react'
+import { useMultiSearchQuery } from '@/store/api/tmdbApi'
+import { Movie } from '@/store/interfaces/types'
+import { Input } from './ui/input'
+import { Button } from './ui/button'
+import { Mic, MicOff, Search, X } from 'lucide-react'
+import { MovieCard, MovieCardSkeleton } from './MovieCard'
+import { Badge } from './ui/badge'
 
 export function SearchBar() {
   const [query, setQuery] = useState('')
@@ -60,8 +60,9 @@ export function SearchBar() {
       return
     }
 
-    const SpeechRecognition = (globalThis as any).SpeechRecognition || (globalThis as any).webkitSpeechRecognition
-    const recognition = new SpeechRecognition()
+    const SpeechRecognition = (globalThis as unknown as { SpeechRecognition: { new(): unknown }; webkitSpeechRecognition: { new(): unknown } }).SpeechRecognition || (globalThis as unknown as { SpeechRecognition: { new(): unknown }; webkitSpeechRecognition: { new(): unknown } }).webkitSpeechRecognition
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const recognition = new (SpeechRecognition as { new(): unknown })() as any
 
     recognition.lang = 'en-US'
     recognition.interimResults = false
@@ -76,13 +77,13 @@ export function SearchBar() {
       setIsListening(true)
     }
 
-    recognition.onresult = (event: any) => {
+    recognition.onresult = (event: { results: { [key: number]: { [key: number]: { transcript: string } } } }) => {
       const transcript = event.results[0][0].transcript
       setQuery(transcript)
       setIsListening(false)
     }
 
-    recognition.onerror = (event: any) => {
+    recognition.onerror = (event: { error: string }) => {
       console.error('Speech recognition error:', event.error)
       setIsListening(false)
     }

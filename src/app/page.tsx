@@ -2,9 +2,9 @@
 
 "use client";
 
-import {useSession} from 'next-auth/react'
-import {redirect} from 'next/navigation'
-// import {LoginForm} from "@/components/Login-form";
+import { useSession } from 'next-auth/react'
+import { redirect } from 'next/navigation'
+import { SignInForm } from "@/components/auth/SignInForm";
 
 export default function Home() {
   const { data: session, status } = useSession()
@@ -31,8 +31,8 @@ export default function Home() {
       <div className="flex flex-col gap-4 p-6 md:p-10">
         <div className="flex flex-1 items-center justify-center">
           <div className="w-full max-w-xs space-y-4">
-            <LoginForm />
-            
+            <SignInForm />
+
             {/* Development bypass button - remove in production */}
             {process.env.NODE_ENV === 'development' && (
               <div className="text-center">

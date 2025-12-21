@@ -1,12 +1,14 @@
 'use client'
 
-import React, {useState} from 'react'
-import {useGetMoviesListQuery, useGetTvListQuery} from '@/store/api/tmdbApi'
-import {MovieCard, MovieCardSkeleton} from './MovieCard'
-import {Button} from './ui/button'
+import React, { useState } from 'react'
+import { useGetMoviesListQuery, useGetTvListQuery } from '@/store/api/tmdbApi'
+import { MovieCard, MovieCardSkeleton } from './MovieCard'
+import { Button } from './ui/button'
+
+import { movieType, tvType } from '@/store/interfaces/constants'
 
 interface MovieListProps {
-  type?: any
+  type?: keyof typeof movieType | keyof typeof tvType
   category?: 'movie' | 'tv'
   title?: string
 }
@@ -19,8 +21,8 @@ export function MovieList({
   const [page, setPage] = useState(1)
 
   // Use the appropriate query hook based on category
-  const movieQuery = useGetMoviesListQuery({ type, page }, { skip: category !== 'movie' })
-  const tvQuery = useGetTvListQuery({ type, page }, { skip: category !== 'tv' })
+  const movieQuery = useGetMoviesListQuery({ type: type as keyof typeof movieType, page }, { skip: category !== 'movie' })
+  const tvQuery = useGetTvListQuery({ type: type as keyof typeof tvType, page }, { skip: category !== 'tv' })
 
   const { data, error, isLoading, isFetching } = category === 'movie' ? movieQuery : tvQuery;
 

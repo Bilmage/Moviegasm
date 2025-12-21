@@ -1,11 +1,11 @@
 'use client'
 
-import React, {useState} from 'react'
-import {motion} from 'framer-motion'
-import {Button} from '../ui/button'
-import {Play, Plus, Volume2, VolumeX} from 'lucide-react'
-import {useGetTrendingQuery, useGetVideosQuery} from '@/store/api/tmdbApi'
-import {Movie, TVShow} from '@/store/interfaces/types'
+import React, { useState } from 'react'
+import { motion } from 'framer-motion'
+import { Button } from '../ui/button'
+import { Play, Plus, Volume2, VolumeX } from 'lucide-react'
+import { useGetTrendingQuery, useGetVideosQuery } from '@/store/api/tmdbApi'
+import { Movie, TVShow } from '@/store/interfaces/types'
 
 export function HeroSection() {
     const [isMuted, setIsMuted] = useState(true)
@@ -15,12 +15,12 @@ export function HeroSection() {
         page: 1
     })
 
-    const heroMovie = trendingData?.results?.[0] as any
+    const heroMovie = trendingData?.results?.[0] as Movie | TVShow | undefined
     const heroTitle = (heroMovie as Movie)?.title || (heroMovie as TVShow)?.name || 'Featured Content'
     const heroImage = heroMovie?.backdrop_path || heroMovie?.poster_path
 
     const { data: videoData } = useGetVideosQuery(
-        { category: heroMovie?.media_type === 'tv' ? 'tv' : 'movie', id: heroMovie?.id || 0 },
+        { category: heroMovie && 'name' in heroMovie ? 'tv' : 'movie', id: heroMovie?.id || 0 },
         { skip: !heroMovie?.id }
     )
 

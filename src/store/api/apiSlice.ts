@@ -1,5 +1,5 @@
-import {BaseQueryFn, createApi} from "@reduxjs/toolkit/query/react";
-import {AxiosRequestConfig} from "axios";
+import { BaseQueryFn, createApi } from "@reduxjs/toolkit/query/react";
+import { AxiosRequestConfig } from "axios";
 import axiosClient from "./axiosClient";
 
 export interface CustomQueryArgs {
@@ -48,7 +48,7 @@ export const apiSlice = createApi({
   baseQuery: axiosBaseQuery,
   tagTypes: [
     'MovieList',
-    'TVList', 
+    'TVList',
     'Details',
     'Videos',
     'Credits',
@@ -60,5 +60,5 @@ export const apiSlice = createApi({
     'DiscoverTV',
     'Genres',
   ],
-  endpoints: (_builder: unknown) => ({}),
+  endpoints: () => ({}),
 });

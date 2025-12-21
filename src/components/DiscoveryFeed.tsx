@@ -1,11 +1,11 @@
 'use client'
 
-import React, {useState} from 'react'
-import {motion} from 'framer-motion'
-import {Heart, MessageCircle, Play, Plus, Share2} from 'lucide-react'
-import {Button} from './ui/button'
-import {useGetTrendingQuery} from '@/store/api/tmdbApi'
-import {Skeleton} from './ui/skeleton'
+import React, { useState } from 'react'
+import { motion } from 'framer-motion'
+import { Heart, MessageCircle, Play, Plus, Share2 } from 'lucide-react'
+import { Button } from './ui/button'
+import { useGetTrendingQuery } from '@/store/api/tmdbApi'
+import { Skeleton } from './ui/skeleton'
 
 export function DiscoveryFeed() {
     const [page, setPage] = useState(1)
@@ -37,8 +37,8 @@ export function DiscoveryFeed() {
                 </div>
             ) : (
                 <>
-                    {clips.map((clip: any) => {
-                        const title = clip.title || clip.name
+                    {clips.map((clip) => {
+                        const title = 'title' in clip ? clip.title : clip.name
                         const image = clip.backdrop_path || clip.poster_path
                         return (
                             <div key={clip.id} className="relative h-full w-full snap-start shrink-0">
@@ -96,7 +96,7 @@ export function DiscoveryFeed() {
     )
 }
 
-function ActionIcon({ icon: Icon, label }: Readonly<{ icon: any, label: string }>) {
+function ActionIcon({ icon: Icon, label }: Readonly<{ icon: React.ElementType, label: string }>) {
     return (
         <div className="flex flex-col items-center gap-1">
             <Button size="icon" variant="ghost" className="h-12 w-12 rounded-full glass hover:bg-white/20 text-white">
